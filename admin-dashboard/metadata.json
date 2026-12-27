@@ -1,0 +1,6 @@
+{
+  "name": "LMS Admin Dashboard",
+  "description": "A comprehensive admin interface for managing courses, users, and categories for a Learning Management System.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

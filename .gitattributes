@@ -1,0 +1,2 @@
+# السطور يجب أن تبقى LF حتى يعمل patch-package على Windows
+patches/*.patch -text

@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Course categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "emoji": { "type": "string" }
+      },
+      "required": ["name", "emoji"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "LMS Course content",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "isFree": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "chaptersCount": { "type": "integer" },
+        "lessonsCount": { "type": "integer" },
+        "duration": { "type": "string" },
+        "image": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "integer" },
+        "planDescription": { "type": "string" },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "price": { "type": "string" },
+              "period": { "type": "string" },
+              "description": { "type": "string" },
+              "features": { "type": "array", "items": { "type": "string" } },
+              "image": { "type": "string" },
+              "badgeText": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Published", "Draft", "Archived"] }
+      },
+      "required": ["title", "author", "category", "price", "isFree", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Platform user profile",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "uid": { "type": "string" },
+        "profileStatus": { "type": "string", "enum": ["active", "pending", "frozen"] },
+        "hasSubscription": { "type": "boolean" },
+        "plan": { "type": "string" },
+        "purchasedCourses": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastPurchaseDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "email", "uid", "profileStatus", "hasSubscription", "plan"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Financial transaction",
+      "type": "object",
+      "properties": {
+        "courseName": { "type": "string" },
+        "userName": { "type": "string" },
+        "date": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" }
+      },
+      "required": ["courseName", "userName", "date", "amount", "paymentMethod", "userId", "courseId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Global announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["title", "message", "date"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Chat summary for a user",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userName", "lastMessage", "lastMessageAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "categories": {
+      "schema": "Category",
+      "description": "Global categories list"
+    },
+    "courses": {
+      "schema": "Course",
+      "description": "Master courses collection"
+    },
+    "users": {
+      "schema": "User",
+      "description": "User database"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Platform transactions"
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "Announcements history"
+    },
+    "chats": {
+      "schema": "Chat",
+      "description": "List of active user chats"
+    },
+    "chats/{userId}/messages": {
+      "schema": "Message",
+      "description": "Conversation history with a specific user"
+    }
+  }
+}

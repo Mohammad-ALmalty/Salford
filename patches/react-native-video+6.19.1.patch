@@ -1,0 +1,44 @@
+diff --git a/node_modules/react-native-video/lib/Video.js b/node_modules/react-native-video/lib/Video.js
+index 3ec75c5..2d6dbfe 100644
+--- a/node_modules/react-native-video/lib/Video.js
++++ b/node_modules/react-native-video/lib/Video.js
+@@ -484,7 +484,7 @@ const Video = (0, react_1.forwardRef)(({ source, style, resizeMode, poster, post
+         }
+         // poster style
+         const baseStyle = {
+-            ...react_native_1.StyleSheet.absoluteFillObject,
++            ...react_native_1.StyleSheet.absoluteFill,
+             resizeMode: _posterResizeMode,
+         };
+         let posterStyle = baseStyle;
+@@ -518,7 +518,7 @@ const Video = (0, react_1.forwardRef)(({ source, style, resizeMode, poster, post
+         resizeMode,
+     ]);
+     const _style = (0, react_1.useMemo)(() => ({
+-        ...react_native_1.StyleSheet.absoluteFillObject,
++        ...react_native_1.StyleSheet.absoluteFill,
+     }), []);
+     return (react_1.default.createElement(react_native_1.View, { style: style },
+         react_1.default.createElement(VideoNativeComponent_1.default, { ref: nativeRef, ...rest, src: src, style: _style, resizeMode: resizeMode, restoreUserInterfaceForPIPStopCompletionHandler: _restoreUserInterfaceForPIPStopCompletionHandler, selectedTextTrack: _selectedTextTrack, selectedAudioTrack: _selectedAudioTrack, selectedVideoTrack: _selectedVideoTrack, shutterColor: _shutterColor, onGetLicense: usingExternalGetLicense ? onGetLicense : undefined, onVideoLoad: onLoad || hasPoster
+diff --git a/node_modules/react-native-video/src/Video.tsx b/node_modules/react-native-video/src/Video.tsx
+index 82b73ab..9b70091 100644
+--- a/node_modules/react-native-video/src/Video.tsx
++++ b/node_modules/react-native-video/src/Video.tsx
+@@ -814,7 +814,7 @@ const Video = forwardRef<VideoRef, ReactVideoProps>(
+ 
+       // poster style
+       const baseStyle: StyleProp<ImageStyle> = {
+-        ...StyleSheet.absoluteFillObject,
++        ...StyleSheet.absoluteFill,
+         resizeMode: _posterResizeMode,
+       };
+ 
+@@ -867,7 +867,7 @@ const Video = forwardRef<VideoRef, ReactVideoProps>(
+ 
+     const _style: StyleProp<ViewStyle> = useMemo(
+       () => ({
+-        ...StyleSheet.absoluteFillObject,
++        ...StyleSheet.absoluteFill,
+       }),
+       [],
+     );

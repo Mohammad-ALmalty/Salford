@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { getCategories, createCategory, updateCategory, deleteCategory } from '../controllers/category.controller';
+import { requireAdmin } from '../middleware/auth';
+
+const router = Router();
+
+router.get('/', getCategories);
+router.post('/', requireAdmin, createCategory);
+router.patch('/:id', requireAdmin, updateCategory);
+router.delete('/:id', requireAdmin, deleteCategory);
+
+export default router;
